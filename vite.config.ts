@@ -19,22 +19,22 @@ export default defineConfig({
         icons: [
           {
             src: 'vite.svg',
-            sizes: ,
-            type: ,
+            sizes: 'any',
+            type: 'image/svg+xml',
           }
         ]
       },
-      workbox:{
-        globPatterns:[],
-        runtimeCaching:[
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,ico,png,jpg}'],
+        runtimeCaching: [
           {
-            urlPattern: ,
-            handler: ,
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'CacheFirst',
             options: {
-              cacheName: ,
-              expiration:{
-                maxEntries: ,
-                maxAgeSeconds: 
+              cacheName: 'google-fonts-cahche',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 365
               }
             }
           }
